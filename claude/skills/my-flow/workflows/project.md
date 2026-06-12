@@ -26,17 +26,23 @@ back-and-forth, and don't treat requirements or business decisions as fixed up f
 - **Grill each slice** (`rules/grill-me.md`): is it independently valuable, provable, and not
   hand-waving over an undecided dependency?
 - For each slice: propose checkpoints → I approve → build → **full suite `php artisan test`
-  green** after each.
+  green** + **commit each green checkpoint** (`rules/version-control.md`) after each. Bug-style
+  work writes a failing test first; stay defensive and framework-idiomatic.
 - 🚦 **Gate:** review each slice with me; expect that feedback may reshape the next slice.
 
 ## 4 · Validate
 - Demo / validate slices with stakeholders early and often, not just at the end. Capture
   change requests as new slices, not silent scope creep.
+- Before a slice goes anywhere, **self-review + `review_diff` + security pass**
+  (`rules/review-and-pr.md`, `rules/security.md`); 🚦 pushing is outward, wait for my go.
 - When a slice is solid, stand up QA where it makes sense (`rules/qa-deployment.md`).
 
 ## 5 · Converge & ship
-- Once the agreed scope is built, validated, and tests are green, move to review & deployment as
-  in the ticket flow (stages 7–8). Roll behind feature flags so we can release incrementally.
+- Once the agreed scope is built, validated, and tests are green, ship it like the ticket flow:
+  **code review & PR** (`rules/review-and-pr.md`), then **deployment & rollback**
+  (`rules/deployment.md`) — rollback plan, expand→migrate→contract, post-deploy verification.
+  Roll behind feature flags so we can release incrementally.
+- Run the **Definition of Done** (`rules/definition-of-done.md`) per slice and at convergence.
 - 🚦 **Gate:** I approve before anything ships.
 
 ## Notes
