@@ -239,7 +239,7 @@
         <li class="stn gate"><span class="pin"></span><div class="n">04 · BUILD</div><h4>One checkpoint at a time</h4><p>Bug? Failing test first. Full <code>php artisan test</code> green + commit after each. <span class="gatepill">🚦 go for the next</span></p></li>
         <li class="stn gate"><span class="pin"></span><div class="n">05 · PROMOTE TO QA</div><h4>Self-review + cloned-DB namespace</h4><p><code>review_diff</code> + security pass before push; spin up the QA area, draft test steps. <span class="gatepill">🚦 I trigger the deploy</span></p></li>
         <li class="stn"><span class="pin"></span><div class="n">06 · QA LOOP</div><h4>Test against the namespace</h4><p>Fail → back to build. Pass → development done.</p></li>
-        <li class="stn gate"><span class="pin"></span><div class="n">07 · REVIEW &amp; PR</div><h4>Nothing merges unreviewed</h4><p>Open the PR (ticket, flag, test steps, rollback); clear AI + human review. <span class="gatepill">🚦 my go to open</span></p></li>
+        <li class="stn gate"><span class="pin"></span><div class="n">07 · REVIEW &amp; PR</div><h4>Nothing merges unreviewed</h4><p>Full PR body — plain description, supported tickets, every feature flag, steps to reproduce, QA, deployment steps, rollback; clear AI + human review. <span class="gatepill">🚦 my go to open</span></p></li>
         <li class="stn gate"><span class="pin"></span><div class="n">08 · DEPLOYMENT</div><h4>Ship with a way back</h4><p>Rollback plan, expand→migrate→contract, two-stage deploy, then watch Loki/Prometheus + the flag. <span class="gatepill">🚦 I approve before it ships</span></p></li>
       </ul>
     </div>
@@ -278,7 +278,7 @@
       <div class="rule" style="--c:var(--gate)"><h4>security</h4><p>Pre-PR pass: parameterised SQL, escaped shell, auth, no secrets.</p></div>
 
       <div class="grouplabel">Ship</div>
-      <div class="rule" style="--c:var(--green)"><h4>review-and-pr</h4><p>Self-review + <code>review_diff</code>; PR with everything reviewers need.</p></div>
+      <div class="rule" style="--c:var(--green)"><h4>review-and-pr</h4><p>Self-review + <code>review_diff</code>; full PR template — description, tickets, flags, repro, deploy, rollback.</p></div>
       <div class="rule" style="--c:var(--investigate)"><h4>qa-deployment</h4><p>Crown cloned-DB namespace + QA test steps.</p></div>
       <div class="rule" style="--c:var(--orange)"><h4>deployment</h4><p>Rollback plan, expand→migrate→contract, post-deploy verification.</p></div>
       <div class="rule" style="--c:var(--ticket)"><h4>jira</h4><p>Read freely; every write drafted for my <em>accept</em>.</p></div>

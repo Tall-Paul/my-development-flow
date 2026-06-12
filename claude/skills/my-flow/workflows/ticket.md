@@ -57,8 +57,10 @@ explicit go before moving on.** Load the referenced rule file when you reach its
 - **Pass** → 🚦 **Gate:** move on to code review & PR.
 
 ## 7 · Code review & PR
-- Open the PR per `rules/review-and-pr.md` (ticket link, what/why, flag state, QA/test steps,
-  rollback note). 🚦 Opening a PR is outward — draft it, wait for my go.
+- Open the PR per `rules/review-and-pr.md` — fill the full body template: plain-language
+  **description**, **supported tickets**, **full feature-flag list** + states, **steps to
+  reproduce**, **how it was verified (QA)**, **deployment steps**, **rollback**, **review focus**.
+  🚦 Opening a PR is outward — draft it, wait for my go.
 - Address the Crown AI review bot's findings and any human review. **Merge only when clean.**
 
 ## 8 · Deployment
