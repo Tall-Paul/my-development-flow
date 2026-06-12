@@ -1,6 +1,6 @@
 ---
 name: my-flow
-description: "Zain's personal development workflow — control & checkpoints. Load when starting or working any Jira ticket or project: estimating, the readiness gate, checkpoint-by-checkpoint build with full tests, QA via a Crown cloned-DB namespace, and Jira transitions I must accept. Two flows: ticket (specced) and project (broad/iterative)."
+description: "Zain's personal development workflow — control & checkpoints. Load when starting or working any Jira ticket or project: estimating, the readiness gate, checkpoint-by-checkpoint build with full tests, code review & PR, QA via a Crown cloned-DB namespace, deployment & rollback, and Jira transitions I must accept. Two flows: ticket (specced) and project (broad/iterative)."
 ---
 
 # my-flow — how I develop
@@ -24,8 +24,15 @@ stage needs them (don't pre-load everything).
 | Estimating (Fibonacci, I go first) | `rules/estimating.md` |
 | The "grill it" readiness gate before starting | `rules/readiness-gate.md` |
 | Checkpoint breakdown + full tests after each | `rules/checkpoints.md` |
+| Version control: branch-per-ticket, commit each checkpoint | `rules/version-control.md` |
+| Security pass before the PR | `rules/security.md` |
+| Code review & PR contents | `rules/review-and-pr.md` |
 | QA: Crown cloned-DB namespace + test steps | `rules/qa-deployment.md` |
+| Deployment & rollback + post-deploy verification | `rules/deployment.md` |
 | Jira comments/transitions (I accept each) | `rules/jira.md` |
+| When requirements change mid-ticket | `rules/requirement-changes.md` |
+| Capturing the "why" (remember / docs) | `rules/knowledge-capture.md` |
+| Definition of Done — the final checklist | `rules/definition-of-done.md` |
 
 ## Non-negotiables
 
@@ -33,10 +40,12 @@ stage needs them (don't pre-load everything).
 - **Readiness before code.** Don't start a ticket until repro/examples (bugs) and all
   business decisions (changes) are locked.
 - **Checkpoints I approve.** Propose the breakdown; build one at a time; `php artisan test`
-  green before the next.
+  green and a commit before the next.
+- **Reviewed before merge.** `review_diff` + security pass + PR — never deploy unreviewed code.
 - **I accept outward actions.** Jira writes, namespace creation, push/PR/deploy — draft,
   show me, proceed only on my explicit go.
 - **Build it to last years.** Future-proof, defensive, framework-idiomatic.
+- **Done means done.** Verify `rules/definition-of-done.md` before calling a ticket finished.
 
 ## Crown context
 

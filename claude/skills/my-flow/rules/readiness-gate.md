@@ -9,6 +9,7 @@ Jira comment per `jira.md`). **Do not start building until I confirm the ticket 
 - [ ] **Concrete examples** — actual data / IDs / screenshots. If they're missing, demand them.
 - [ ] Expected vs actual behaviour
 - [ ] Affected app(s) and environment
+- [ ] Can the repro be turned into a **failing test**? (I write it first when fixing — `checkpoints.md`.)
 - [ ] Scope: is this the bug, or a symptom of a wider issue?
 
 ## Changes — must have
@@ -17,6 +18,12 @@ Jira comment per `jira.md`). **Do not start building until I confirm the ticket 
 - [ ] Acceptance criteria (what "done" means)
 - [ ] Edge cases and failure modes considered
 - [ ] Any cross-app / data-flow impact identified (Crown: see `crown-engineering` Genus rules)
+
+## Before starting (both)
+- [ ] **Feature flag needed?** If the change qualifies (`crown-engineering` feature-flags rule),
+      plan a `CT-{ticket}-{Name}` flag, default off, with the old path as the `else`.
+- [ ] **Estimate captured?** I've estimated; if it goes on the Jira ticket that's a write →
+      my accept (`jira.md`, `estimating.md`).
 
 ## Future-proofing lens (always)
 This change must last **years**. Before starting, ask:

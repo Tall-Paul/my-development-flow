@@ -3,6 +3,9 @@
 For a specced CT/FT ticket. **Each numbered stage ends at a gate — stop and wait for my
 explicit go before moving on.** Load the referenced rule file when you reach its stage.
 
+> If requirements change mid-ticket, don't silently absorb it — follow
+> `rules/requirement-changes.md` (stop, re-gate, re-estimate).
+
 ## 1 · Triage
 - Read the ticket (`rules/jira.md` for how). Summarise what it's actually asking for.
 - Do **not** give a story-point estimate yet — I estimate first (`rules/estimating.md`).
@@ -12,6 +15,7 @@ explicit go before moving on.** Load the referenced rule file when you reach its
 ## 2 · Readiness gate — "grill it"
 - Run the checklist in `rules/readiness-gate.md`: bugs need repro + examples + expected vs
   actual; changes need **all business decisions locked** + acceptance criteria + edge cases.
+  Also check: is a **feature flag** needed, and is my **estimate captured**?
 - Where info is missing, draft the clarifying questions. I'll post them (or accept a drafted
   Jira comment per `rules/jira.md`).
 - Hold a future-proofing lens: this change must last years.
@@ -24,14 +28,19 @@ explicit go before moving on.** Load the referenced rule file when you reach its
 - On my go, draft the Jira transition To Do → In Progress for me to accept.
 
 ## 4 · Build, checkpoint by checkpoint
+- **Bug fix?** First write a **failing test that reproduces the bug** (`rules/checkpoints.md`),
+  confirm it fails for the right reason, then make it pass — that test is the proof and the
+  regression guard.
 - Implement one checkpoint at a time. Follow Crown rules by reference (defensive coding,
   config-over-hardcoded, feature flags) in a Crown app.
 - After each checkpoint: run the **full suite** `php artisan test` — must be **green** (no
-  regressions/side-effects) before the next. If red, fix before proceeding.
+  regressions/side-effects). Then **commit the green checkpoint** (`rules/version-control.md`).
 - 🚦 **Gate:** show me the checkpoint result + diff; I say go for the next.
 
 ## 5 · Promote to QA
 - Only when **all checkpoints done + full suite green**.
+- **Self-review + `review_diff` + security pass** before pushing the branch; fix HIGH/MEDIUM
+  (`rules/review-and-pr.md`, `rules/security.md`). 🚦 Pushing is outward — wait for my go.
 - Stand up the non-prod cloned-DB area via the Crown namespace system and draft the QA test
   steps (`rules/qa-deployment.md`).
 - 🚦 **Gate:** I review/trigger the deploy and approve the test steps. Draft the transition
@@ -40,9 +49,18 @@ explicit go before moving on.** Load the referenced rule file when you reach its
 ## 6 · QA loop
 - QA tests against the namespace.
 - **Fail** → capture the failure, draft transition back to In Progress, return to stage 4.
-- **Pass** → development is done. 🚦 **Gate:** move on to deployment discussion.
+- **Pass** → 🚦 **Gate:** move on to code review & PR.
 
-## 7 · Deployment
-- Draft the deployment steps/plan (Crown two-stage: `deploy_prepare` → verify → `deploy_promote`;
-  `deploy_rollback` available). Roll any feature flag dev → UAT → prod deliberately.
+## 7 · Code review & PR
+- Open the PR per `rules/review-and-pr.md` (ticket link, what/why, flag state, QA/test steps,
+  rollback note). 🚦 Opening a PR is outward — draft it, wait for my go.
+- Address the Crown AI review bot's findings and any human review. **Merge only when clean.**
+
+## 8 · Deployment
+- Follow `rules/deployment.md`: rollback plan, schema expand→migrate→contract, the Crown
+  two-stage `deploy_prepare` → `deploy_promote` (`deploy_rollback` available), then
+  **post-deploy verification** (Loki/Prometheus, watch the flag). Roll the flag dev → UAT → prod.
 - 🚦 **Gate:** I approve before anything ships.
+
+## Done?
+- Run the full **Definition of Done** (`rules/definition-of-done.md`) before calling it done.

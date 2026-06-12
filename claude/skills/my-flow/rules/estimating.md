@@ -18,3 +18,6 @@ Story points on a **Fibonacci** scale: 1 · 2 · 3 · 5 · 8 · 13 (· 21 for "t
 - A 13 is a smell: propose splitting the ticket.
 - Estimate the work as it'll actually be done (built to last, properly tested), not a
   happy-path hack.
+- Putting the points on the Jira ticket is a **write** → draft it for my accept (`jira.md`).
+- **Re-estimate if scope balloons mid-build** (`requirement-changes.md`) — don't keep going on
+  a stale number; stop and surface it to me.
