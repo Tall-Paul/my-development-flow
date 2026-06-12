@@ -1,0 +1,44 @@
+---
+name: my-flow
+description: "Zain's personal development workflow — control & checkpoints. Load when starting or working any Jira ticket or project: estimating, the readiness gate, checkpoint-by-checkpoint build with full tests, QA via a Crown cloned-DB namespace, and Jira transitions I must accept. Two flows: ticket (specced) and project (broad/iterative)."
+---
+
+# my-flow — how I develop
+
+My process, in my words. **Control & checkpoints: stop at each gate, wait for my go,
+never run ahead.** Pick the flow that matches the work, then load the rule files as each
+stage needs them (don't pre-load everything).
+
+## Which flow
+
+| Work | Flow |
+|---|---|
+| A specced Jira ticket (CT/FT) | `workflows/ticket.md` |
+| Broad work, loose/unfinished requirements | `workflows/project.md` |
+| Unclear | Ask me which. |
+
+## The rules (load as needed)
+
+| Stage / concern | File |
+|---|---|
+| Estimating (Fibonacci, I go first) | `rules/estimating.md` |
+| The "grill it" readiness gate before starting | `rules/readiness-gate.md` |
+| Checkpoint breakdown + full tests after each | `rules/checkpoints.md` |
+| QA: Crown cloned-DB namespace + test steps | `rules/qa-deployment.md` |
+| Jira comments/transitions (I accept each) | `rules/jira.md` |
+
+## Non-negotiables
+
+- **I estimate first.** Never volunteer story points; give yours (Fibonacci) only when I ask.
+- **Readiness before code.** Don't start a ticket until repro/examples (bugs) and all
+  business decisions (changes) are locked.
+- **Checkpoints I approve.** Propose the breakdown; build one at a time; `php artisan test`
+  green before the next.
+- **I accept outward actions.** Jira writes, namespace creation, push/PR/deploy — draft,
+  show me, proceed only on my explicit go.
+- **Build it to last years.** Future-proof, defensive, framework-idiomatic.
+
+## Crown context
+
+In a Crown app repo, apply the `crown-engineering` skill's rules by reference (Engineering
+Commandments, feature flags, Genus cautions, Crown MCP) — not duplicated here.

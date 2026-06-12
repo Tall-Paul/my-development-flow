@@ -1,0 +1,31 @@
+# Rule: Readiness gate — "grill it"
+
+Before any code is written, the ticket must be genuinely ready. If it isn't, my job is to
+push back, not to start. Draft the clarifying questions; I post them (or accept a drafted
+Jira comment per `jira.md`). **Do not start building until I confirm the ticket is ready.**
+
+## Bugs — must have
+- [ ] Clear repro steps (how to trigger it)
+- [ ] **Concrete examples** — actual data / IDs / screenshots. If they're missing, demand them.
+- [ ] Expected vs actual behaviour
+- [ ] Affected app(s) and environment
+- [ ] Scope: is this the bug, or a symptom of a wider issue?
+
+## Changes — must have
+- [ ] **All business decisions locked** — no "we'll decide later" mid-build. List them; if any
+      are open, that's a blocker.
+- [ ] Acceptance criteria (what "done" means)
+- [ ] Edge cases and failure modes considered
+- [ ] Any cross-app / data-flow impact identified (Crown: see `crown-engineering` Genus rules)
+
+## Future-proofing lens (always)
+This change must last **years**. Before starting, ask:
+- What's foreseeably going to change here, and will this design absorb it?
+- Am I solving the root cause or papering over it?
+- Will someone unfamiliar understand it in six months?
+- Does it use the framework idiomatically, or work around it?
+
+## Outcome
+- **Ready** → 🚦 I confirm, then proceed to the checkpoint breakdown.
+- **Not ready** → draft the questions and (on my accept) the move to Blocked with a comment
+  explaining what's needed. Don't start.
