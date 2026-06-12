@@ -26,11 +26,12 @@ claude/                       # mirrors ~/.claude — integrated via junctions /
     SKILL.md                  # index: which flow applies + my core rules
     workflows/ticket.md
     workflows/project.md
+    workflows/investigate.md   # read-only pre-flight triage: pick up or not
     rules/                    # one file per concern (see SKILL.md index): readiness-gate,
                               #   checkpoints, estimating, version-control, security,
                               #   review-and-pr, qa-deployment, deployment, jira,
                               #   requirement-changes, knowledge-capture, definition-of-done
-  commands/                   # /myflow:ticket, /myflow:project
+  commands/                   # /myflow:investigate, /myflow:ticket, /myflow:project
 link.ps1                      # one-time: junctions the above into ~/.claude (no admin needed)
 ```
 

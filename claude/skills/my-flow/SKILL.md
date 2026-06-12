@@ -15,6 +15,7 @@ stage needs them (don't pre-load everything).
 |---|---|
 | A specced Jira ticket (CT/FT) | `workflows/ticket.md` |
 | Broad work, loose/unfinished requirements | `workflows/project.md` |
+| Deciding whether to pick a ticket up (backlog triage) | `workflows/investigate.md` |
 | Unclear | Ask me which. |
 
 ## The rules (load as needed)

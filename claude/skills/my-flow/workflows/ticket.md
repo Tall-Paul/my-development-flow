@@ -8,6 +8,8 @@ explicit go before moving on.** Load the referenced rule file when you reach its
 
 ## 1 · Triage
 - Read the ticket (`rules/jira.md` for how). Summarise what it's actually asking for.
+  **If arriving from `workflows/investigate.md` with a pick-up verdict, Triage is already
+  done — skip straight to the readiness gate (stage 2), carrying the investigation context.**
 - Do **not** give a story-point estimate yet — I estimate first (`rules/estimating.md`).
   Only produce one when I ask.
 - 🚦 **Gate:** I confirm the ticket is understood and we move to the readiness check.
