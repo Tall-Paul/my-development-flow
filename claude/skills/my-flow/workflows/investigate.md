@@ -19,7 +19,8 @@ assigned ticket.
    Challenge assumptions and list what's missing — don't demand yet, just gauge.
 4. **Code reality** — locate where it lives (app, likely files/areas). Gauge complexity and
    blast radius: cross-app writes? Genus coupling? DB/schema change (expand→migrate→contract)?
-   Feature-flag candidate? Existing test coverage around it?
+   Feature-flag candidate? Existing test coverage around it? **Does the bug still reproduce /
+   is the change already present** (current `main`, recent merges, related branches)?
 5. **Risks & unknowns** — what could make this balloon; blockers/dependencies; who has to
    decide what before it's actionable.
 6. **Effort sense** — a qualitative size read (small / medium / large / split-it) and the

@@ -25,6 +25,8 @@ back-and-forth, and don't treat requirements or business decisions as fixed up f
   a whole project; like checkpoints in the ticket flow — see `rules/checkpoints.md`).
 - **Grill each slice** (`rules/grill-me.md`): is it independently valuable, provable, and not
   hand-waving over an undecided dependency?
+- **Still valid?** Before building a slice, confirm it isn't already in the code (current
+  `main`, recent merges, related branches). Don't rebuild what already exists.
 - For each slice: propose checkpoints → I approve → build → **full suite `php artisan test`
   green** + **commit each green checkpoint** (`rules/version-control.md`) after each. Bug-style
   work writes a failing test first; stay defensive and framework-idiomatic.

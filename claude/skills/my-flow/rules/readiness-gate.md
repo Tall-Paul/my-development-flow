@@ -23,6 +23,10 @@ focused on a ticket's repro / business decisions / edge cases.
 - [ ] Any cross-app / data-flow impact identified (Crown: see `crown-engineering` Genus rules)
 
 ## Before starting (both)
+- [ ] **Still valid?** Confirm the bug still reproduces / the change isn't already in the
+      code — check current `main`, recently merged PRs, and related branches. If it's already
+      fixed or already built, that's a blocker → don't build; draft the close/duplicate move
+      for my accept (`jira.md`).
 - [ ] **Feature flag needed?** If the change qualifies (`crown-engineering` feature-flags rule),
       plan a `CT-{ticket}-{Name}` flag, default off, with the old path as the `else`.
 - [ ] **Estimate captured?** I've estimated; if it goes on the Jira ticket that's a write →
