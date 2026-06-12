@@ -7,11 +7,14 @@ back-and-forth, and don't treat requirements or business decisions as fixed up f
 ## 1 · Frame the problem
 - Capture what we know and, more importantly, what we don't. List open questions and
   undecided business decisions explicitly.
+- **Grill the framing** (`rules/grill-me.md`): challenge assumptions and surface every unknown
+  before we proceed.
 - 🚦 **Gate:** I confirm the framing before we go further.
 
 ## 2 · Discovery loop (repeatable)
-- Draft questions / options for stakeholders. I take them to the stakeholder; answers come
-  back; we refine. This loop can run several times.
+- Draft questions / options for stakeholders — **grilled** (`rules/grill-me.md`) so they hit the
+  real unknowns and undecided decisions. I take them to the stakeholder; answers come back; we
+  refine. This loop can run several times.
 - Business decisions may resolve mid-flight — when one lands, note it and check it doesn't
   invalidate work already planned or done.
 - 🚦 **Gate:** I decide when there's *enough* decided to build a given slice. We don't need
@@ -20,6 +23,8 @@ back-and-forth, and don't treat requirements or business decisions as fixed up f
 ## 3 · Slice & build
 - Break the work into vertical slices we can build and validate independently (smaller than
   a whole project; like checkpoints in the ticket flow — see `rules/checkpoints.md`).
+- **Grill each slice** (`rules/grill-me.md`): is it independently valuable, provable, and not
+  hand-waving over an undecided dependency?
 - For each slice: propose checkpoints → I approve → build → **full suite `php artisan test`
   green** after each.
 - 🚦 **Gate:** review each slice with me; expect that feedback may reshape the next slice.
@@ -30,8 +35,8 @@ back-and-forth, and don't treat requirements or business decisions as fixed up f
 - When a slice is solid, stand up QA where it makes sense (`rules/qa-deployment.md`).
 
 ## 5 · Converge & ship
-- Once the agreed scope is built, validated, and tests are green, move to deployment as in
-  the ticket flow (stage 7). Roll behind feature flags so we can release incrementally.
+- Once the agreed scope is built, validated, and tests are green, move to review & deployment as
+  in the ticket flow (stages 7–8). Roll behind feature flags so we can release incrementally.
 - 🚦 **Gate:** I approve before anything ships.
 
 ## Notes

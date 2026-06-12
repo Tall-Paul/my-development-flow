@@ -4,6 +4,9 @@ Before any code is written, the ticket must be genuinely ready. If it isn't, my 
 push back, not to start. Draft the clarifying questions; I post them (or accept a drafted
 Jira comment per `jira.md`). **Do not start building until I confirm the ticket is ready.**
 
+This is the **ticket-intake application of `rules/grill-me.md`** — the same grilling stance,
+focused on a ticket's repro / business decisions / edge cases.
+
 ## Bugs — must have
 - [ ] Clear repro steps (how to trigger it)
 - [ ] **Concrete examples** — actual data / IDs / screenshots. If they're missing, demand them.

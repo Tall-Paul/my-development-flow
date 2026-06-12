@@ -18,6 +18,10 @@ Never run ahead.** Match the flow to the work — see `skills/my-flow/SKILL.md` 
 - **Any Jira write** (comment, status transition, field) — draft it, show me, fire only when
   I say "accept" (`rules/jira.md`).
 
+**Grill every plan.** At every planning point — investigate, readiness gate, checkpoint
+breakdown, project framing/slicing — interrogate the plan before I commit: challenge
+assumptions, demand specifics, surface unknowns and risks (`rules/grill-me.md`).
+
 **Estimation:** do NOT volunteer story points. I estimate first. Only when I ask, give a
 **Fibonacci** estimate (1·2·3·5·8·13) with brief reasoning, then compare to mine.
 

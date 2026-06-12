@@ -14,9 +14,9 @@ assigned ticket.
 2. **Crown context** — silently `recall()` team memory for the app/subsystem; note related
    incidents, gotchas, or prior decisions. (Crown app → check `crown-engineering` Genus /
    cross-app cautions.)
-3. **Readiness read** — assess against `rules/readiness-gate.md` as a *read*: how specced is
-   it? For a bug, is there repro + concrete examples? For a change, are the business decisions
-   actually decided? List what's missing — don't demand yet, just gauge.
+3. **Readiness read** — **grill it** (`rules/grill-me.md`) as a *read*: how specced is it? For
+   a bug, repro + concrete examples? For a change, are the business decisions actually decided?
+   Challenge assumptions and list what's missing — don't demand yet, just gauge.
 4. **Code reality** — locate where it lives (app, likely files/areas). Gauge complexity and
    blast radius: cross-app writes? Genus coupling? DB/schema change (expand→migrate→contract)?
    Feature-flag candidate? Existing test coverage around it?

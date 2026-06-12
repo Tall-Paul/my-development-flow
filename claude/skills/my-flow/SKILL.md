@@ -23,7 +23,8 @@ stage needs them (don't pre-load everything).
 | Stage / concern | File |
 |---|---|
 | Estimating (Fibonacci, I go first) | `rules/estimating.md` |
-| The "grill it" readiness gate before starting | `rules/readiness-gate.md` |
+| **Grill me** — interrogate any plan/decision (used everywhere) | `rules/grill-me.md` |
+| The "grill it" readiness gate (ticket intake) | `rules/readiness-gate.md` |
 | Checkpoint breakdown + full tests after each | `rules/checkpoints.md` |
 | Version control: branch-per-ticket, commit each checkpoint | `rules/version-control.md` |
 | Security pass before the PR | `rules/security.md` |
@@ -40,6 +41,8 @@ stage needs them (don't pre-load everything).
 - **I estimate first.** Never volunteer story points; give yours (Fibonacci) only when I ask.
 - **Readiness before code.** Don't start a ticket until repro/examples (bugs) and all
   business decisions (changes) are locked.
+- **Grill every plan.** No plan, estimate, or breakdown gets committed to without being
+  interrogated first (`rules/grill-me.md`) — at every planning point, in every flow.
 - **Checkpoints I approve.** Propose the breakdown; build one at a time; `php artisan test`
   green and a commit before the next.
 - **Reviewed before merge.** `review_diff` + security pass + PR — never deploy unreviewed code.

@@ -15,9 +15,10 @@ explicit go before moving on.** Load the referenced rule file when you reach its
 - 🚦 **Gate:** I confirm the ticket is understood and we move to the readiness check.
 
 ## 2 · Readiness gate — "grill it"
-- Run the checklist in `rules/readiness-gate.md`: bugs need repro + examples + expected vs
-  actual; changes need **all business decisions locked** + acceptance criteria + edge cases.
-  Also check: is a **feature flag** needed, and is my **estimate captured**?
+- **Grill it** (`rules/grill-me.md`) with the intake checklist in `rules/readiness-gate.md`:
+  bugs need repro + examples + expected vs actual; changes need **all business decisions
+  locked** + acceptance criteria + edge cases. Also check: is a **feature flag** needed, and is
+  my **estimate captured**?
 - Where info is missing, draft the clarifying questions. I'll post them (or accept a drafted
   Jira comment per `rules/jira.md`).
 - Hold a future-proofing lens: this change must last years.
@@ -26,6 +27,8 @@ explicit go before moving on.** Load the referenced rule file when you reach its
 
 ## 3 · Checkpoint breakdown
 - Propose a checkpoint list (`rules/checkpoints.md`): small, independently testable slices.
+- **Grill the breakdown** (`rules/grill-me.md`): does each slice prove something? Edge cases,
+  dependencies, and blast radius covered? Anything hand-waved?
 - 🚦 **Gate:** I approve/adjust the breakdown before any code is written.
 - On my go, draft the Jira transition To Do → In Progress for me to accept.
 

@@ -27,11 +27,11 @@ claude/                       # mirrors ~/.claude — integrated via junctions /
     workflows/ticket.md
     workflows/project.md
     workflows/investigate.md   # read-only pre-flight triage: pick up or not
-    rules/                    # one file per concern (see SKILL.md index): readiness-gate,
+    rules/                    # one file per concern (see SKILL.md index): grill-me, readiness-gate,
                               #   checkpoints, estimating, version-control, security,
                               #   review-and-pr, qa-deployment, deployment, jira,
                               #   requirement-changes, knowledge-capture, definition-of-done
-  commands/                   # /myflow:investigate, /myflow:ticket, /myflow:project
+  commands/                   # /myflow:investigate, /myflow:ticket, /myflow:project, /myflow:grill
 link.ps1                      # one-time: junctions the above into ~/.claude (no admin needed)
 ```
 
