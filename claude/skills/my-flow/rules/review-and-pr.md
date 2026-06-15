@@ -10,6 +10,10 @@ Code is reviewed before it merges or deploys — never skipped.
 
 ## The PR
 - 🚦 **Opening a PR is outward** — draft the full body, show me, wait for my go.
+- **Always assign the PR to me** — pass `--assignee @me` to `gh pr create` (or set the assignee
+  immediately after). Every PR I open has me as its assignee, no exceptions.
+- **No attribution footers in the PR body** — never add `🤖 Generated with Claude Code`,
+  `Co-Authored-By: Claude`, or any "Generated with" line. The body is the change description only.
 - Write it so a reviewer (or me in six months) understands it **without opening the ticket**.
   Plain language, no unexplained jargon, links over bare IDs.
 - The Crown **AI review bot** (Jenkins) also reviews the PR — address its findings.

@@ -16,6 +16,8 @@ How I branch and commit — clean history, every change traceable to a ticket.
   Body explains the *why* when it isn't obvious from the diff.
 - Never commit secrets, `.env`, or generated artifacts. (Crown: secrets must never enter git
   history — the only fix is rotation.)
+- **No authorship trailers.** Never add `Co-Authored-By: Claude`, `🤖 Generated with Claude Code`,
+  or any "Generated with" line to a commit message. The message is the change description only.
 - 🚦 **Pushing is outward** — draft it and wait for my go (operating-mode).
 
 ## Hygiene
