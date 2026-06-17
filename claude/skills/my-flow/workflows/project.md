@@ -35,14 +35,16 @@ back-and-forth, and don't treat requirements or business decisions as fixed up f
 ## 4 · Validate
 - Demo / validate slices with stakeholders early and often, not just at the end. Capture
   change requests as new slices, not silent scope creep.
-- Before a slice goes anywhere, **self-review + `review_diff` + security pass**
-  (`rules/review-and-pr.md`, `rules/security.md`); 🚦 pushing is outward, wait for my go.
+- Before a slice goes anywhere, **self-review + security pass** (`rules/review-and-pr.md`,
+  `rules/security.md`); the full **change review** (`rules/change-review.md`) comes before the
+  PR at convergence — run `/myflow:review` early if useful. 🚦 pushing is outward, wait for my go.
 - When a slice is solid, stand up QA where it makes sense (`rules/qa-deployment.md`).
 
 ## 5 · Converge & ship
 - Once the agreed scope is built, validated, and tests are green, ship it like the ticket flow:
-  **code review & PR** (`rules/review-and-pr.md`), then **deployment & rollback**
-  (`rules/deployment.md`) — rollback plan, expand→migrate→contract, post-deploy verification.
+  run the **change review** (`rules/change-review.md` — fidelity + vetted `review_diff`, the last
+  check before the PR), then **code review & PR** (`rules/review-and-pr.md`), then **deployment
+  & rollback** (`rules/deployment.md`) — rollback plan, expand→migrate→contract, post-deploy verification.
   Roll behind feature flags so we can release incrementally.
 - Run the **Definition of Done** (`rules/definition-of-done.md`) per slice and at convergence.
 - 🚦 **Gate:** I approve before anything ships.

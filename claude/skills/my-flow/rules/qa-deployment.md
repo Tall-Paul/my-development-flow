@@ -22,7 +22,7 @@ Write steps QA can follow without guessing. For each:
 - Cover the acceptance criteria and the edge cases from the readiness gate.
 
 ## The QA loop
-- **Pass** → development is done; move to deployment discussion (ticket flow stage 7).
+- **Pass** → development is done; move to the change review (ticket flow stage 7), then PR.
 - **Fail** → capture exactly what failed (steps, expected vs actual). Draft the Jira move
   back to In Progress (`jira.md`) for my accept, then return to the build stage and fix as a
   new/again checkpoint with tests.

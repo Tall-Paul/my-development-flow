@@ -2,11 +2,14 @@
 
 Code is reviewed before it merges or deploys — never skipped.
 
-## Self-review + AI review (before pushing)
-- Read my own diff end-to-end first. Would it survive my own grilling?
-- Run **`review_diff`** (Crown review API / MCP) on the diff. Fix **HIGH/MEDIUM** before
-  pushing; annotate a genuinely-accepted risk with `// @ai-review-ignore: <reason>`.
-- Re-check the security pass (`rules/security.md`) and the Engineering Commandments.
+## Review before the PR
+The authoritative review is the **change review** (`rules/change-review.md`) — the last stage
+before the PR, and on demand via `/myflow:review`. Part 1 checks the change is **faithful to
+the ticket**; Part 2 runs **`review_diff`** and **vets each finding** (accept / reject / defer)
+rather than applying it wholesale — `review_diff` is advisory, not authoritative. Fix accepted
+**HIGH/MEDIUM** before pushing; annotate a genuinely-accepted residual risk with
+`// @ai-review-ignore: <reason>`. Re-check the security pass (`rules/security.md`) and the
+Engineering Commandments.
 
 ## The PR
 - 🚦 **Opening a PR is outward** — draft the full body, show me, wait for my go.

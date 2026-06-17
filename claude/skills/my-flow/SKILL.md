@@ -1,6 +1,6 @@
 ---
 name: my-flow
-description: "Zain's personal development workflow — control & checkpoints. Load when starting or working any Jira ticket or project: estimating, the readiness gate, checkpoint-by-checkpoint build with full tests, code review & PR, QA via a Crown cloned-DB namespace, deployment & rollback, and Jira transitions I must accept. Two flows: ticket (specced) and project (broad/iterative)."
+description: "Zain's personal development workflow — control & checkpoints. Load when starting or working any Jira ticket or project: estimating, the readiness gate, checkpoint-by-checkpoint build with full tests, a pre-PR change review (accuracy + vetted review_diff), code review & PR, QA via a Crown cloned-DB namespace, deployment & rollback, and Jira transitions I must accept. Two flows: ticket (specced) and project (broad/iterative)."
 ---
 
 # my-flow — how I develop
@@ -28,6 +28,7 @@ stage needs them (don't pre-load everything).
 | Checkpoint breakdown + full tests after each | `rules/checkpoints.md` |
 | Version control: branch-per-ticket, commit each checkpoint | `rules/version-control.md` |
 | Security pass before the PR | `rules/security.md` |
+| Change review — accuracy vs ticket + vetted `review_diff` (last check before PR; `/myflow:review`) | `rules/change-review.md` |
 | Code review & PR contents | `rules/review-and-pr.md` |
 | QA: Crown cloned-DB namespace + test steps | `rules/qa-deployment.md` |
 | Deployment & rollback + post-deploy verification | `rules/deployment.md` |
@@ -45,7 +46,9 @@ stage needs them (don't pre-load everything).
   interrogated first (`rules/grill-me.md`) — at every planning point, in every flow.
 - **Checkpoints I approve.** Propose the breakdown; build one at a time; `php artisan test`
   green and a commit before the next.
-- **Reviewed before merge.** `review_diff` + security pass + PR — never deploy unreviewed code.
+- **Reviewed before merge.** The **change review** right before the PR (`rules/change-review.md`)
+  — fidelity vs the ticket + a vetted `review_diff` (reject advice that isn't beneficial) — plus
+  the security pass. Never deploy unreviewed code.
 - **I accept outward actions.** Jira writes, namespace creation, push/PR/deploy — draft,
   show me, proceed only on my explicit go.
 - **Build it to last years.** Future-proof, defensive, framework-idiomatic.

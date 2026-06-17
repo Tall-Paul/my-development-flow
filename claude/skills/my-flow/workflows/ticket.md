@@ -44,8 +44,10 @@ explicit go before moving on.** Load the referenced rule file when you reach its
 
 ## 5 · Promote to QA
 - Only when **all checkpoints done + full suite green**.
-- **Self-review + `review_diff` + security pass** before pushing the branch; fix HIGH/MEDIUM
-  (`rules/review-and-pr.md`, `rules/security.md`). 🚦 Pushing is outward — wait for my go.
+- **Self-review + security pass** before pushing the branch (`rules/review-and-pr.md`,
+  `rules/security.md`) — enough not to push junk to a namespace. The full **change review**
+  (fidelity + vetted `review_diff`) is stage 7; run `/myflow:review` early here if useful.
+  🚦 Pushing is outward — wait for my go.
 - Stand up the non-prod cloned-DB area via the Crown namespace system and draft the QA test
   steps (`rules/qa-deployment.md`).
 - 🚦 **Gate:** I review/trigger the deploy and approve the test steps. Draft the transition
@@ -54,16 +56,30 @@ explicit go before moving on.** Load the referenced rule file when you reach its
 ## 6 · QA loop
 - QA tests against the namespace.
 - **Fail** → capture the failure, draft transition back to In Progress, return to stage 4.
-- **Pass** → 🚦 **Gate:** move on to code review & PR.
+- **Pass** → 🚦 **Gate:** move on to the change review (stage 7).
 
-## 7 · Code review & PR
+## 7 · Change review (last check before the PR)
+- Run the **change review** (`rules/change-review.md`) — also available manually as
+  `/myflow:review`. It runs **automatically** at this point; I don't have to ask. On the
+  whole-branch diff, two parts:
+  - **Fidelity** — did I build what the ticket asked? Acceptance criteria met, nothing missing,
+    no unrelated scope crept in, root cause not a sticking plaster, bug regression guard present.
+  - **Vetted `review_diff`** — run it, then grill **each** finding (real? correct? beneficial?
+    in scope?) and disposition **accept / reject / defer** with a reason. Reject suggestions that
+    aren't actually beneficial — don't apply wholesale. Fix accepted HIGH/MEDIUM.
+- Ends with a **ship / fix-first / not-faithful** verdict.
+- 🚦 **Gate:** I review the findings and approve the dispositions/fixes before the PR opens.
+  (Fix-first → apply the accepted fixes, re-run the full suite green, commit, re-review.
+  Not-faithful → back to stage 4.)
+
+## 8 · Code review & PR
 - Open the PR per `rules/review-and-pr.md` — fill the full body template: plain-language
   **description**, **supported tickets**, **full feature-flag list** + states, **steps to
   reproduce**, **how it was verified (QA)**, **deployment steps**, **rollback**, **review focus**.
   🚦 Opening a PR is outward — draft it, wait for my go.
 - Address the Crown AI review bot's findings and any human review. **Merge only when clean.**
 
-## 8 · Deployment
+## 9 · Deployment
 - Follow `rules/deployment.md`: rollback plan, schema expand→migrate→contract, the Crown
   two-stage `deploy_prepare` → `deploy_promote` (`deploy_rollback` available), then
   **post-deploy verification** (Loki/Prometheus, watch the flag). Roll the flag dev → UAT → prod.
