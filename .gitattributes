@@ -1,0 +1,8 @@
+# Shell scripts run under WSL/Linux bash — they MUST stay LF even on Windows
+# checkouts (core.autocrlf=true would otherwise give them CRLF and break the
+# hook with "$'\r': command not found"). This overrides autocrlf for matches.
+*.sh text eol=lf
+*.bash text eol=lf
+
+# Normalize text files; let git decide CRLF/LF per platform otherwise
+* text=auto
