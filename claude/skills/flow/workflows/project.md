@@ -37,7 +37,7 @@ back-and-forth, and don't treat requirements or business decisions as fixed up f
   change requests as new slices, not silent scope creep.
 - Before a slice goes anywhere, **self-review + security pass** (`rules/review-and-pr.md`,
   `rules/security.md`); the full **change review** (`rules/change-review.md`) comes before the
-  PR at convergence — run `/myflow:review` early if useful. 🚦 pushing is outward, wait for my go.
+  PR at convergence — run `/flow:review` early if useful. 🚦 pushing is outward, wait for my go.
 - When a slice is solid, stand up QA where it makes sense (`rules/qa-deployment.md`).
 
 ## 5 · Converge & ship

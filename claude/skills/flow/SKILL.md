@@ -1,9 +1,9 @@
 ---
-name: my-flow
+name: flow
 description: "Zain's personal development workflow — control & checkpoints. Load when starting or working any Jira ticket or project: estimating, the readiness gate, checkpoint-by-checkpoint build with full tests, a pre-PR change review (accuracy + vetted review_diff), code review & PR, QA via a Crown cloned-DB namespace, deployment & rollback, and Jira transitions I must accept. Two flows: ticket (specced) and project (broad/iterative)."
 ---
 
-# my-flow — how I develop
+# flow — how I develop
 
 My process, in my words. **Control & checkpoints: stop at each gate, wait for my go,
 never run ahead.** Pick the flow that matches the work, then load the rule files as each
@@ -28,7 +28,7 @@ stage needs them (don't pre-load everything).
 | Checkpoint breakdown + full tests after each | `rules/checkpoints.md` |
 | Version control: branch-per-ticket, commit each checkpoint | `rules/version-control.md` |
 | Security pass before the PR | `rules/security.md` |
-| Change review — accuracy vs ticket + vetted `review_diff` (last check before PR; `/myflow:review`) | `rules/change-review.md` |
+| Change review — accuracy vs ticket + vetted `review_diff` (last check before PR; `/flow:review`) | `rules/change-review.md` |
 | Code review & PR contents | `rules/review-and-pr.md` |
 | QA: Crown cloned-DB namespace + test steps | `rules/qa-deployment.md` |
 | Deployment & rollback + post-deploy verification | `rules/deployment.md` |

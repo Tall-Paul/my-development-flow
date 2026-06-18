@@ -14,7 +14,7 @@ never run ahead. Two workflows:
 - **Project** (broad work) — iterative stakeholder ↔ developer discovery, then the same
   build → test → QA → deploy core with looser gates.
 
-Full definitions live in `claude/skills/my-flow/`.
+Full definitions live in `claude/skills/flow/`.
 
 ## Layout
 
@@ -22,7 +22,7 @@ Full definitions live in `claude/skills/my-flow/`.
 claude/                       # mirrors ~/.claude — integrated via junctions / hook
   operating-mode.md           # my always-on directive (control & checkpoints)
   hooks/inject-my-flow.cjs    # feeds operating-mode.md to Claude each turn
-  skills/my-flow/
+  skills/flow/
     SKILL.md                  # index: which flow applies + my core rules
     workflows/ticket.md
     workflows/project.md
@@ -31,7 +31,7 @@ claude/                       # mirrors ~/.claude — integrated via junctions /
                               #   checkpoints, estimating, version-control, security,
                               #   change-review, review-and-pr, qa-deployment, deployment, jira,
                               #   requirement-changes, knowledge-capture, definition-of-done
-  commands/                   # /myflow:investigate, /myflow:ticket, /myflow:project, /myflow:grill, /myflow:review
+  commands/                   # /flow:investigate, /flow:ticket, /flow:project, /flow:grill, /flow:review
 link.ps1                      # one-time: junctions the above into ~/.claude (no admin needed)
 ```
 
@@ -41,7 +41,7 @@ link.ps1                      # one-time: junctions the above into ~/.claude (no
 pwsh -File link.ps1
 ```
 
-This creates **directory junctions** (`~/.claude/skills/my-flow`, `~/.claude/commands/myflow`)
+This creates **directory junctions** (`~/.claude/skills/flow`, `~/.claude/commands/flow`)
 pointing at this repo, and repoints the `UserPromptSubmit` hook at
 `claude/hooks/inject-my-flow.cjs`. After that, **editing any file in this repo is live** —
 no re-sync. Restart Claude Code or open `/hooks` once for the hook change to take effect.
@@ -57,6 +57,6 @@ no re-sync. Restart Claude Code or open `/hooks` once for the hook change to tak
 ## Evolving it
 
 The workflow isn't concrete. To change how I work: edit the relevant file under
-`claude/skills/my-flow/` (or `operating-mode.md` for global behaviour), commit, done —
+`claude/skills/flow/` (or `operating-mode.md` for global behaviour), commit, done —
 it's already live via the junction. Add a new rule by dropping a `rules/<topic>.md` and
 referencing it from `SKILL.md`.

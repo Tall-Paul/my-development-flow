@@ -25,11 +25,11 @@ function Link-Dir($linkPath, $target) {
 
 Write-Host "Integrating my-development-flow..." -ForegroundColor Cyan
 
-# 1. Skill (live) — ~/.claude/skills/my-flow -> repo skill dir
-Link-Dir (Join-Path $claude "skills\my-flow") (Join-Path $repo "claude\skills\my-flow")
+# 1. Skill (live) — ~/.claude/skills/flow -> repo skill dir
+Link-Dir (Join-Path $claude "skills\flow") (Join-Path $repo "claude\skills\flow")
 
-# 2. Commands (live, namespaced as /myflow:*) — ~/.claude/commands/myflow -> repo commands
-Link-Dir (Join-Path $claude "commands\myflow") (Join-Path $repo "claude\commands")
+# 2. Commands (live, namespaced as /flow:*) — ~/.claude/commands/flow -> repo commands
+Link-Dir (Join-Path $claude "commands\flow") (Join-Path $repo "claude\commands")
 
 # 3. Repoint the UserPromptSubmit hook at this repo's injector (operating-mode is read live)
 $settingsPath = Join-Path $claude "settings.json"

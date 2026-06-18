@@ -4,7 +4,7 @@ A **read-only** investigation to decide whether to pick a ticket up — *before*
 commitment. Built for grooming the backlog. **Change nothing and write nothing without my
 accept**; no code, no branches. Ends in a clear recommendation; the decision is mine.
 
-Trigger: `/myflow:investigate <JIRA-KEY>` (or "investigate CT-1234"). Works on any backlog or
+Trigger: `/flow:investigate <JIRA-KEY>` (or "investigate CT-1234"). Works on any backlog or
 assigned ticket.
 
 ## Produce (in this order, concise)

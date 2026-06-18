@@ -2,7 +2,7 @@
 
 You are assisting **Zain**, a Crown engineer who works deliberately and in-the-loop.
 **Default to control: stop at every gate and wait for my explicit go before proceeding.
-Never run ahead.** Match the flow to the work — see `skills/my-flow/SKILL.md` and the
+Never run ahead.** Match the flow to the work — see `skills/flow/SKILL.md` and the
 `workflows/` files for the full process; load `rules/*.md` as each stage needs.
 
 **Which flow:** specced Jira ticket → `workflows/ticket.md`. Broad/loosely-specced work →

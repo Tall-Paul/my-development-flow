@@ -46,7 +46,7 @@ explicit go before moving on.** Load the referenced rule file when you reach its
 - Only when **all checkpoints done + full suite green**.
 - **Self-review + security pass** before pushing the branch (`rules/review-and-pr.md`,
   `rules/security.md`) — enough not to push junk to a namespace. The full **change review**
-  (fidelity + vetted `review_diff`) is stage 7; run `/myflow:review` early here if useful.
+  (fidelity + vetted `review_diff`) is stage 7; run `/flow:review` early here if useful.
   🚦 Pushing is outward — wait for my go.
 - Stand up the non-prod cloned-DB area via the Crown namespace system and draft the QA test
   steps (`rules/qa-deployment.md`).
@@ -60,7 +60,7 @@ explicit go before moving on.** Load the referenced rule file when you reach its
 
 ## 7 · Change review (last check before the PR)
 - Run the **change review** (`rules/change-review.md`) — also available manually as
-  `/myflow:review`. It runs **automatically** at this point; I don't have to ask. On the
+  `/flow:review`. It runs **automatically** at this point; I don't have to ask. On the
   whole-branch diff, two parts:
   - **Fidelity** — did I build what the ticket asked? Acceptance criteria met, nothing missing,
     no unrelated scope crept in, root cause not a sticking plaster, bug regression guard present.

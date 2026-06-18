@@ -4,7 +4,7 @@ Code is reviewed before it merges or deploys — never skipped.
 
 ## Review before the PR
 The authoritative review is the **change review** (`rules/change-review.md`) — the last stage
-before the PR, and on demand via `/myflow:review`. Part 1 checks the change is **faithful to
+before the PR, and on demand via `/flow:review`. Part 1 checks the change is **faithful to
 the ticket**; Part 2 runs **`review_diff`** and **vets each finding** (accept / reject / defer)
 rather than applying it wholesale — `review_diff` is advisory, not authoritative. Fix accepted
 **HIGH/MEDIUM** before pushing; annotate a genuinely-accepted residual risk with

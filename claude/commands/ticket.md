@@ -5,7 +5,7 @@ argument-hint: "<JIRA-KEY> (e.g. CT-2504)"
 
 Start my **ticket workflow** for `$ARGUMENTS`.
 
-Load and follow `~/.claude/skills/my-flow/workflows/ticket.md` exactly, honouring every 🚦
+Load and follow `~/.claude/skills/flow/workflows/ticket.md` exactly, honouring every 🚦
 gate (stop and wait for my explicit go). In order:
 
 1. Read the ticket via the Atlassian MCP (`rules/jira.md`) and summarise what it's really

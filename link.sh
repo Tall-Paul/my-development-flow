@@ -22,8 +22,8 @@ link_dir() { # $1 = link path, $2 = target
 }
 
 echo "Integrating my-development-flow (WSL/Linux)..."
-link_dir "$claude/skills/my-flow"   "$repo/claude/skills/my-flow"
-link_dir "$claude/commands/myflow"  "$repo/claude/commands"
+link_dir "$claude/skills/flow"   "$repo/claude/skills/flow"
+link_dir "$claude/commands/flow"  "$repo/claude/commands"
 
 settings="$claude/settings.json"
 cmd="bash \"$repo/claude/hooks/inject-my-flow.sh\" UserPromptSubmit"

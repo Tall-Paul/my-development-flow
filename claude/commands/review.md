@@ -6,7 +6,7 @@ argument-hint: "[JIRA-KEY] (optional — inferred from the branch if omitted)"
 Run my **change review** for `$ARGUMENTS` — the last check before a PR (it also runs
 automatically at that point in the ticket/project flow).
 
-Load and follow `~/.claude/skills/my-flow/rules/change-review.md`. Review the **whole branch
+Load and follow `~/.claude/skills/flow/rules/change-review.md`. Review the **whole branch
 vs its base** (auto-detect from `origin/HEAD`, never assume). Get the ticket from `$ARGUMENTS`;
 if blank, infer it from the branch name (`CT-…` / `FT-…`), else ask me. For project work with
 no ticket, review against the scope we agreed.

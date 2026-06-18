@@ -1,7 +1,7 @@
 # Rule: Change review (accuracy + vetted AI review)
 
 The final review of the work **before the PR** — it runs as a stage in the flow (the last
-thing before the PR is opened) and is available on demand as `/myflow:review`. Two questions:
+thing before the PR is opened) and is available on demand as `/flow:review`. Two questions:
 did I build **what the ticket asked**, and is the AI reviewer's advice **actually worth taking**?
 
 Reviews the **whole branch vs its base** (auto-detect from `origin/HEAD`, never assume) — the
