@@ -14,7 +14,8 @@ done — half-finished is how regressions and "I thought QA covered that" happen
       auth, or secrets in the diff
 - [ ] Feature flag in place if the change qualified (default off, `else` = old path)
 - [ ] No new hardcoded paths / `env()` in app code (Crown standards)
-- [ ] **QA passed** on the non-prod namespace
+- [ ] **QA passed** on the non-prod namespace (**required**, after the PR) — skipped only in an
+      explicit exceptional case I called, and noted with a reason
 - [ ] Jira at the correct status (with my accept); estimate recorded
 - [ ] The **"why" captured** where it'll be found later (code comment / Confluence / `remember()`)
 - [ ] **Deployment + rollback plan** agreed (`rules/deployment.md`)

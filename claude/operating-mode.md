@@ -13,8 +13,8 @@ Never run ahead.** Match the flow to the work — see `skills/flow/SKILL.md` and
 - The **checkpoint breakdown** — propose it, wait for my approval, then build one at a time.
 - After each checkpoint — run the **full test suite** (`php artisan test`); it must be green
   before the next checkpoint.
-- Before **promoting to QA**, before creating any **namespace / non-prod deploy**, before any
-  **push, PR, or deploy**, and before any **irreversible/outward action**.
+- Before any **push or PR**, before creating any **namespace / non-prod QA deploy** (required
+  after the PR), before any **deploy**, and before any **irreversible/outward action**.
 - **Any Jira write** (comment, status transition, field) — draft it, show me, fire only when
   I say "accept" (`rules/jira.md`).
 

@@ -20,7 +20,10 @@ Engineering Commandments.
 - Write it so a reviewer (or me in six months) understands it **without opening the ticket**.
   Plain language, no unexplained jargon, links over bare IDs.
 - The Crown **AI review bot** (Jenkins) also reviews the PR — address its findings.
-- **Merge only** when review is clean and approved.
+- **Once the PR is open, QA is required** (`rules/qa-deployment.md`) — ask whether to stand up the
+  cloned-DB QA namespace (standing it up is outward, so only on my go); QA runs *after* the PR, not
+  before. Skipping it needs an explicit exceptional call from me.
+- **Merge only** when review is clean and approved **and QA has passed**.
 
 ### PR body template — every section, every time
 Draft each section. If one genuinely doesn't apply, keep the heading and write `N/A — <why>`
@@ -49,9 +52,10 @@ Numbered and concrete, copy-pasteable where possible.
 2. …
 
 ## How it was verified (QA)
-- Namespace / cloned-DB area used.
-- Manual QA steps run + result.
 - Automated coverage added/updated (the bug's failing-test-first regression guard, suite green).
+- Cloned-DB QA namespace: if it has already run, the area used + manual steps + result; if it's
+  planned for **after this PR opens**, say so with the planned steps — and update this section
+  once it's green.
 
 ## Deployment steps
 Ordered, exactly as they must run:

@@ -38,14 +38,16 @@ back-and-forth, and don't treat requirements or business decisions as fixed up f
 - Before a slice goes anywhere, **self-review + security pass** (`rules/review-and-pr.md`,
   `rules/security.md`); the full **change review** (`rules/change-review.md`) comes before the
   PR at convergence — run `/flow:review` early if useful. 🚦 pushing is outward, wait for my go.
-- When a slice is solid, stand up QA where it makes sense (`rules/qa-deployment.md`).
+- Cloned-DB QA namespaces come **after the PR is open** (stage 5, `rules/qa-deployment.md`),
+  not before it.
 
 ## 5 · Converge & ship
 - Once the agreed scope is built, validated, and tests are green, ship it like the ticket flow:
   run the **change review** (`rules/change-review.md` — fidelity + vetted `review_diff`, the last
-  check before the PR), then **code review & PR** (`rules/review-and-pr.md`), then **deployment
-  & rollback** (`rules/deployment.md`) — rollback plan, expand→migrate→contract, post-deploy verification.
-  Roll behind feature flags so we can release incrementally.
+  check before the PR), then **code review & PR** (`rules/review-and-pr.md`). Once the PR is open,
+  **QA on a cloned-DB namespace** (`rules/qa-deployment.md`) — required before ship; standing it up
+  is outward, so on my go — then **deployment & rollback** (`rules/deployment.md`) — rollback plan,
+  expand→migrate→contract, post-deploy verification. Roll behind feature flags so we can release incrementally.
 - Run the **Definition of Done** (`rules/definition-of-done.md`) per slice and at convergence.
 - 🚦 **Gate:** I approve before anything ships.
 

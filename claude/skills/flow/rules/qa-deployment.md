@@ -1,8 +1,9 @@
 # Rule: QA via Crown cloned-DB namespace
 
-When a ticket's checkpoints are all done and the full suite is green, set up QA. Crown's
-**namespace system** spins up a non-prod area with a **clone of the live DB** for QA to test
-against. I assist with both the area and the test steps; **I trigger the actual deploy.**
+QA runs **after the PR is open** and is **required** — not skippable except in an explicit
+exceptional case I call (and note). It is **stage 7** of the ticket flow. Crown's **namespace
+system** spins up a non-prod area with a **clone of the live DB** for QA to test against;
+standing it up is an outward action **I trigger**. I assist with both the area and the test steps.
 
 ## Standing up the non-prod area (on my go)
 Use the Crown MCP namespace tools (the same DB-clone mechanism the deploy harness uses):
@@ -22,10 +23,11 @@ Write steps QA can follow without guessing. For each:
 - Cover the acceptance criteria and the edge cases from the readiness gate.
 
 ## The QA loop
-- **Pass** → development is done; move to the change review (ticket flow stage 7), then PR.
+- **Pass** → proceed to deployment (ticket flow stage 8).
 - **Fail** → capture exactly what failed (steps, expected vs actual). Draft the Jira move
   back to In Progress (`jira.md`) for my accept, then return to the build stage and fix as a
-  new/again checkpoint with tests.
+  new/again checkpoint with tests. The fix pushes to the same branch, so the open PR updates —
+  then re-QA.
 
 ## Cleanup
 - Offer to `destroy_namespace` once QA is done and the work has moved on, so areas don't pile

@@ -42,23 +42,10 @@ explicit go before moving on.** Load the referenced rule file when you reach its
   regressions/side-effects). Then **commit the green checkpoint** (`rules/version-control.md`).
 - 🚦 **Gate:** show me the checkpoint result + diff; I say go for the next.
 
-## 5 · Promote to QA
+## 5 · Change review (last check before the PR)
 - Only when **all checkpoints done + full suite green**.
-- **Self-review + security pass** before pushing the branch (`rules/review-and-pr.md`,
-  `rules/security.md`) — enough not to push junk to a namespace. The full **change review**
-  (fidelity + vetted `review_diff`) is stage 7; run `/flow:review` early here if useful.
-  🚦 Pushing is outward — wait for my go.
-- Stand up the non-prod cloned-DB area via the Crown namespace system and draft the QA test
-  steps (`rules/qa-deployment.md`).
-- 🚦 **Gate:** I review/trigger the deploy and approve the test steps. Draft the transition
-  to QA for me to accept.
-
-## 6 · QA loop
-- QA tests against the namespace.
-- **Fail** → capture the failure, draft transition back to In Progress, return to stage 4.
-- **Pass** → 🚦 **Gate:** move on to the change review (stage 7).
-
-## 7 · Change review (last check before the PR)
+- Re-run the **self-review + security pass** (`rules/review-and-pr.md`, `rules/security.md`)
+  first, so nothing obvious is carried into the review.
 - Run the **change review** (`rules/change-review.md`) — also available manually as
   `/flow:review`. It runs **automatically** at this point; I don't have to ask. On the
   whole-branch diff, two parts:
@@ -72,14 +59,31 @@ explicit go before moving on.** Load the referenced rule file when you reach its
   (Fix-first → apply the accepted fixes, re-run the full suite green, commit, re-review.
   Not-faithful → back to stage 4.)
 
-## 8 · Code review & PR
+## 6 · Code review & PR
+- 🚦 Pushing the branch is outward — wait for my go.
 - Open the PR per `rules/review-and-pr.md` — fill the full body template: plain-language
   **description**, **supported tickets**, **full feature-flag list** + states, **steps to
-  reproduce**, **how it was verified (QA)**, **deployment steps**, **rollback**, **review focus**.
-  🚦 Opening a PR is outward — draft it, wait for my go.
-- Address the Crown AI review bot's findings and any human review. **Merge only when clean.**
+  reproduce**, **how it was verified (QA)** (if QA hasn't run yet, give the planned steps +
+  namespace and update the section once it's green), **deployment steps**, **rollback**,
+  **review focus**. 🚦 Opening a PR is outward — draft it, wait for my go. Draft the Jira
+  transition (`rules/jira.md`) for me to accept.
+- Address the Crown **AI review bot**'s findings and any human review.
+- Once the PR is open, **QA is required** (stage 7): 🚦 ask me *"shall I stand up the cloned-DB
+  QA namespace for this?"* — standing it up is outward, so only on my go, but QA itself isn't
+  optional. **Merge only when review is clean and QA has passed.** Skipping QA needs an explicit
+  exceptional call from me (with a noted reason).
 
-## 9 · Deployment
+## 7 · QA via namespace (required)
+- **Required after every PR** — not skippable except an explicit exceptional call from me, which
+  I note with a reason. On my go, stand up the non-prod cloned-DB area via the Crown namespace
+  system and draft the QA test steps (`rules/qa-deployment.md`).
+- 🚦 **Gate:** creating a namespace is outward — I review/trigger the deploy and approve the test
+  steps. Draft the transition to QA for me to accept.
+- **Fail** → capture the failure, draft the transition back to In Progress, return to stage 4;
+  the fix pushes to the same branch so the open PR updates, then re-QA.
+- **Pass** → 🚦 **Gate:** proceed to deployment.
+
+## 8 · Deployment
 - Follow `rules/deployment.md`: rollback plan, schema expand→migrate→contract, the Crown
   two-stage `deploy_prepare` → `deploy_promote` (`deploy_rollback` available), then
   **post-deploy verification** (Loki/Prometheus, watch the flag). Roll the flag dev → UAT → prod.

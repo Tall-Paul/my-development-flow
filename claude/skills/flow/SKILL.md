@@ -30,7 +30,7 @@ stage needs them (don't pre-load everything).
 | Security pass before the PR | `rules/security.md` |
 | Change review — accuracy vs ticket + vetted `review_diff` (last check before PR; `/flow:review`) | `rules/change-review.md` |
 | Code review & PR contents | `rules/review-and-pr.md` |
-| QA: Crown cloned-DB namespace + test steps | `rules/qa-deployment.md` |
+| QA: Crown cloned-DB namespace (required, after the PR) + test steps | `rules/qa-deployment.md` |
 | Deployment & rollback + post-deploy verification | `rules/deployment.md` |
 | Jira comments/transitions (I accept each) | `rules/jira.md` |
 | When requirements change mid-ticket | `rules/requirement-changes.md` |
@@ -49,7 +49,9 @@ stage needs them (don't pre-load everything).
 - **Reviewed before merge.** The **change review** right before the PR (`rules/change-review.md`)
   — fidelity vs the ticket + a vetted `review_diff` (reject advice that isn't beneficial) — plus
   the security pass. Never deploy unreviewed code.
-- **I accept outward actions.** Jira writes, namespace creation, push/PR/deploy — draft,
+- **QA before ship.** Every change is QA'd on a cloned-DB namespace after the PR — **not
+  skippable** except an explicit exceptional call from me (noted with a reason). Never ship un-QA'd code.
+- **I accept outward actions.** Jira writes, push/PR, namespace creation, deploy — draft,
   show me, proceed only on my explicit go.
 - **Build it to last years.** Future-proof, defensive, framework-idiomatic.
 - **Done means done.** Verify `rules/definition-of-done.md` before calling a ticket finished.

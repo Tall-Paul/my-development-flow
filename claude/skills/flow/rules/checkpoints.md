@@ -25,5 +25,5 @@ commit between each. This is where "control & checkpoints" actually lives.
 6. 🚦 **Gate:** show me the result + the diff for that checkpoint. I say go for the next.
 
 ## When all checkpoints are done
-- Run the full suite once more (green) → on to review & promote to QA. Don't promote on a
-  partial or red suite.
+- Run the full suite once more (green) → on to the **change review**, then the PR
+  (`rules/change-review.md` → `rules/review-and-pr.md`). Don't move on with a partial or red suite.

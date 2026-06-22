@@ -10,9 +10,9 @@ Makes Claude follow *my* process: read it before touching anything, stop at my g
 never run ahead. Two workflows:
 
 - **Ticket** (specced Jira work) — estimate → readiness gate → build by checkpoints →
-  promote to QA (cloned-DB namespace) → QA loop → deploy.
+  change review → PR → cloned-DB QA namespace → deploy.
 - **Project** (broad work) — iterative stakeholder ↔ developer discovery, then the same
-  build → test → QA → deploy core with looser gates.
+  build → test → change review → PR → QA → deploy core with looser gates.
 
 Full definitions live in `claude/skills/flow/`.
 

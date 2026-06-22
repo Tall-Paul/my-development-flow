@@ -169,8 +169,8 @@
       <div class="rcard" style="background:var(--ticket)">
         <span class="cmd">/flow:ticket</span>
         <h3>Ticket</h3>
-        <p>The specced-work line: readiness → build → QA → review → deploy.</p>
-        <span class="big">9 stations, every gate yours</span>
+        <p>The specced-work line: readiness → build → review → PR → QA → deploy.</p>
+        <span class="big">8 stations, every gate yours</span>
       </div>
       <div class="rcard" style="background:var(--project)">
         <span class="cmd">/flow:project</span>
@@ -237,14 +237,13 @@
         <li class="stn gate"><span class="pin"></span><div class="n">02 · READINESS</div><h4>Grill it</h4><p>Bugs need repro + examples; changes need every business decision locked. Flag needed? Estimate captured?<span class="gatepill">🚦 my go to start</span></p></li>
         <li class="stn gate"><span class="pin"></span><div class="n">03 · BREAKDOWN</div><h4>Checkpoints</h4><p>Claude proposes small, testable slices and grills them. <span class="gatepill">🚦 I approve the plan</span></p></li>
         <li class="stn gate"><span class="pin"></span><div class="n">04 · BUILD</div><h4>One checkpoint at a time</h4><p>Bug? Failing test first. Full <code>php artisan test</code> green + commit after each. <span class="gatepill">🚦 go for the next</span></p></li>
-        <li class="stn gate"><span class="pin"></span><div class="n">05 · PROMOTE TO QA</div><h4>Self-review + cloned-DB namespace</h4><p>Self-review + security pass before push; spin up the QA area, draft test steps. <span class="gatepill">🚦 I trigger the deploy</span></p></li>
-        <li class="stn"><span class="pin"></span><div class="n">06 · QA LOOP</div><h4>Test against the namespace</h4><p>Fail → back to build. Pass → development done.</p></li>
-        <li class="stn gate"><span class="pin"></span><div class="n">07 · CHANGE REVIEW</div><h4>Did I build the right thing — and is the AI's advice worth taking?</h4><p>Last check before the PR, run manually (<code>/flow:review</code>) or automatically: fidelity vs the ticket, then a vetted <code>review_diff</code> — every finding grilled and accepted, rejected, or deferred, never applied wholesale. <span class="gatepill">🚦 I approve the verdict</span></p></li>
-        <li class="stn gate"><span class="pin"></span><div class="n">08 · REVIEW &amp; PR</div><h4>Nothing merges unreviewed</h4><p>Full PR body — plain description, supported tickets, every feature flag, steps to reproduce, QA, deployment steps, rollback; clear AI + human review. <span class="gatepill">🚦 my go to open</span></p></li>
-        <li class="stn gate"><span class="pin"></span><div class="n">09 · DEPLOYMENT</div><h4>Ship with a way back</h4><p>Rollback plan, expand→migrate→contract, two-stage deploy, then watch Loki/Prometheus + the flag. <span class="gatepill">🚦 I approve before it ships</span></p></li>
+        <li class="stn gate"><span class="pin"></span><div class="n">05 · CHANGE REVIEW</div><h4>Did I build the right thing — and is the AI's advice worth taking?</h4><p>Last check before the PR, run manually (<code>/flow:review</code>) or automatically: fidelity vs the ticket, then a vetted <code>review_diff</code> — every finding grilled and accepted, rejected, or deferred, never applied wholesale. <span class="gatepill">🚦 I approve the verdict</span></p></li>
+        <li class="stn gate"><span class="pin"></span><div class="n">06 · REVIEW &amp; PR</div><h4>Nothing merges unreviewed</h4><p>Full PR body — plain description, supported tickets, every feature flag, steps to reproduce, QA, deployment steps, rollback; clear AI + human review. Merges only once review's clean <em>and</em> QA has passed. <span class="gatepill">🚦 my go to open</span></p></li>
+        <li class="stn gate"><span class="pin"></span><div class="n">07 · QA</div><h4>Cloned-DB namespace — required</h4><p>Spin up the QA area on a live-DB clone, draft and run the test steps. Required after the PR, not skippable bar an explicit exception. Fail → back to build (the open PR updates); pass → ship. <span class="gatepill">🚦 I trigger the deploy</span></p></li>
+        <li class="stn gate"><span class="pin"></span><div class="n">08 · DEPLOYMENT</div><h4>Ship with a way back</h4><p>Rollback plan, expand→migrate→contract, two-stage deploy, then watch Loki/Prometheus + the flag. <span class="gatepill">🚦 I approve before it ships</span></p></li>
       </ul>
     </div>
-    <p class="sub" style="margin-top:18px">Then the <b>Definition of Done</b> checklist before anything's called finished. The <b>Project</b> route runs the same build→QA→review→deploy core, but opens with iterative stakeholder discovery and looser gates.</p>
+    <p class="sub" style="margin-top:18px">Then the <b>Definition of Done</b> checklist before anything's called finished. The <b>Project</b> route runs the same build→review→PR→QA→deploy core, but opens with iterative stakeholder discovery and looser gates.</p>
   </section>
 
   <!-- GRILL -->
@@ -281,7 +280,7 @@
       <div class="grouplabel">Ship</div>
       <div class="rule" style="--c:var(--grill)"><h4>change-review</h4><p>Last check before the PR: fidelity vs the ticket + a vetted <code>review_diff</code> — reject advice that isn't beneficial.</p></div>
       <div class="rule" style="--c:var(--green)"><h4>review-and-pr</h4><p>Full PR template — description, tickets, flags, repro, deploy, rollback.</p></div>
-      <div class="rule" style="--c:var(--investigate)"><h4>qa-deployment</h4><p>Crown cloned-DB namespace + QA test steps.</p></div>
+      <div class="rule" style="--c:var(--investigate)"><h4>qa-deployment</h4><p>Crown cloned-DB namespace + QA test steps — required, after the PR.</p></div>
       <div class="rule" style="--c:var(--orange)"><h4>deployment</h4><p>Rollback plan, expand→migrate→contract, post-deploy verification.</p></div>
       <div class="rule" style="--c:var(--ticket)"><h4>jira</h4><p>Read freely; every write drafted for my <em>accept</em>.</p></div>
 
