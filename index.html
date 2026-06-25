@@ -263,7 +263,7 @@
   <!-- RULES -->
   <section id="rules">
     <div class="kicker">The toolbox</div>
-    <h2>14 rules, one file each.<span class="dot" style="background:var(--green)"></span></h2>
+    <h2>15 rules, one file each.<span class="dot" style="background:var(--green)"></span></h2>
     <p class="sub">Every concern is its own small markdown file — edit one, it's live instantly (the repo is junction-linked into Claude). That's the modularity.</p>
     <div class="rules">
       <div class="grouplabel">Plan</div>
@@ -276,6 +276,7 @@
       <div class="rule" style="--c:var(--ticket)"><h4>checkpoints</h4><p>Approved slices, bug-first tests, full suite green + commit each.</p></div>
       <div class="rule" style="--c:var(--project)"><h4>version-control</h4><p>Branch per ticket, commit each green checkpoint, never main.</p></div>
       <div class="rule" style="--c:var(--gate)"><h4>security</h4><p>Pre-PR pass: parameterised SQL, escaped shell, auth, no secrets.</p></div>
+      <div class="rule" style="--c:var(--yellow)"><h4>parallelism</h4><p>Fan out reads &amp; review into the gate; cheapest model per agent — never past a gate.</p></div>
 
       <div class="grouplabel">Ship</div>
       <div class="rule" style="--c:var(--grill)"><h4>change-review</h4><p>Last check before the PR: fidelity vs the ticket + a vetted <code>review_diff</code> — reject advice that isn't beneficial.</p></div>

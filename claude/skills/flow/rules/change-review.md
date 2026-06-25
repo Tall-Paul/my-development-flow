@@ -9,6 +9,9 @@ full change the PR will carry, not just uncommitted work. It is **read-only anal
 reports and proposes. Applying fixes, committing, pushing, opening the PR and any Jira write
 all stay behind my gate (`operating-mode`, `rules/jira.md`).
 
+The two parts below can fan out across review lenses in parallel — fidelity, Commandments /
+security, Genus cautions, flag hygiene — which I then synthesise (`rules/parallelism.md`).
+
 ## Part 1 — Fidelity: did I build what was asked?
 Read the ticket (freely, `rules/jira.md`) — the actual ask, acceptance criteria, examples —
 then walk the diff against it:

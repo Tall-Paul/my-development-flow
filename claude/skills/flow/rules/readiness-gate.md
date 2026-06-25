@@ -7,6 +7,9 @@ Jira comment per `jira.md`). **Do not start building until I confirm the ticket 
 This is the **ticket-intake application of `rules/grill-me.md`** — the same grilling stance,
 focused on a ticket's repro / business decisions / edge cases.
 
+Gathering the readiness facts (repro, cross-app / Genus impact, "still valid?") is read-heavy —
+fan out read-only scouts in parallel and synthesise, then bring it to the gate (`rules/parallelism.md`).
+
 ## Bugs — must have
 - [ ] Clear repro steps (how to trigger it)
 - [ ] **Concrete examples** — actual data / IDs / screenshots. If they're missing, demand them.

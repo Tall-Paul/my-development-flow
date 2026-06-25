@@ -24,6 +24,7 @@ stage needs them (don't pre-load everything).
 |---|---|
 | Estimating (Fibonacci, I go first) | `rules/estimating.md` |
 | **Grill me** — interrogate any plan/decision (used everywhere) | `rules/grill-me.md` |
+| **Parallelism & model selection** — fan out into the gate, right model per agent (used everywhere) | `rules/parallelism.md` |
 | The "grill it" readiness gate (ticket intake) | `rules/readiness-gate.md` |
 | Checkpoint breakdown + full tests after each | `rules/checkpoints.md` |
 | Version control: branch-per-ticket, commit each checkpoint | `rules/version-control.md` |
