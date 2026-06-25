@@ -15,12 +15,16 @@ commit between each. This is where "control & checkpoints" actually lives.
    fixed and the guard against it returning. (New features: write tests as part of the checkpoint.)
 2. Implement just that checkpoint. Stay defensive and framework-idiomatic; in a Crown app,
    apply the `crown-engineering` rules (feature flags, config-over-hardcoded, etc.).
-3. Tests: the **full suite** `php artisan test` must be **green** before the checkpoint is done
-   (no regressions/side-effects). On a big/slow app I may run targeted tests in the inner loop
-   while iterating, but the **full suite must pass at the checkpoint gate** — never promote on a
-   partial run.
-4. Coverage: I aim high. When I'm checking it, run `php artisan test --coverage` and call out
-   anything important left uncovered; suggest tests for new branches/edge cases.
+3. Tests: while iterating, run **targeted tests only** (the relevant file/`--filter`) — that's the
+   inner loop. The **full suite** `php artisan test` must be **green** before the checkpoint is
+   done, but run it **once, at the checkpoint gate** — never promote on a partial run.
+   **Keep test output out of context:** pipe the full-suite run so only the summary returns
+   (e.g. `php artisan test 2>&1 | tail -n 5`, or a compact reporter), writing the full log to a
+   file I read **only if it's red**. A wall of green PHPUnit lines sits in the conversation and is
+   re-billed on every turn after — it's pure token cost; don't carry it.
+4. Coverage: I aim high, but `--coverage` is **on-demand only — never a per-checkpoint step.** Its
+   output is large; when I explicitly ask, run `php artisan test --coverage` once, write the full
+   report to a file, and report back only the uncovered branches/edge cases worth a test.
 5. **Commit the green checkpoint** (`rules/version-control.md`) — atomic, ticket-referenced.
 6. 🚦 **Gate:** show me the result + the diff for that checkpoint. I say go for the next.
 

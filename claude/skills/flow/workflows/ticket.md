@@ -38,12 +38,16 @@ explicit go before moving on.** Load the referenced rule file when you reach its
   regression guard.
 - Implement one checkpoint at a time. Follow Crown rules by reference (defensive coding,
   config-over-hardcoded, feature flags) in a Crown app.
-- After each checkpoint: run the **full suite** `php artisan test` — must be **green** (no
-  regressions/side-effects). Then **commit the green checkpoint** (`rules/version-control.md`).
+- Inner loop: **targeted tests only.** At the checkpoint gate run the **full suite** `php artisan
+  test` once — must be **green** (no regressions/side-effects) — piping it so only the summary lands
+  in context (`rules/checkpoints.md`). Then **commit the green checkpoint** (`rules/version-control.md`).
 - 🚦 **Gate:** show me the checkpoint result + diff; I say go for the next.
 
 ## 5 · Change review (last check before the PR)
 - Only when **all checkpoints done + full suite green**.
+- **Fresh context here.** The build conversation is now dead weight — review needs only the
+  whole-branch diff + the ticket. `/clear` before this stage drops a large, expensive prefix that
+  review would otherwise re-bill on every turn; this gate is a natural boundary to do it.
 - Re-run the **self-review + security pass** (`rules/review-and-pr.md`, `rules/security.md`)
   first, so nothing obvious is carried into the review.
 - Run the **change review** (`rules/change-review.md`) — also available manually as

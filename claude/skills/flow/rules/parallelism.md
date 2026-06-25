@@ -21,6 +21,13 @@ agents means more eyes on the decision, never fewer decisions by me.
 | **Checkpoint build** | seq ❌ / within ✅ | The checkpoint *sequence* stays serial — the control heartbeat; building *within* one checkpoint can fan out. See **Inside a single ticket** below. |
 | Estimate · breakdown · QA · deploy | ❌ | Single-threaded and gated — my call (`estimating.md`, `qa-deployment.md`, `deployment.md`). |
 
+**Fan-out is opt-in, not the per-ticket default.** A normal specced ticket on familiar code wants a
+**single pass** — one Explore scout, one review pass. Reserve the multi-agent sweeps above for jobs
+that *earn* them: a large or unfamiliar surface, a gas/elec pair, a genuinely ambiguous investigation.
+Each parallel agent is a full, separate context that re-reads from scratch, so N scouts cost ≈ N× the
+tokens of one — spend that breadth only when it's real. When unsure, go solo and escalate if the
+single pass comes back thin.
+
 ## Inside a single ticket
 The intra-ticket fan-outs above (investigate/readiness, change review) are the easy wins. The
 build phase has a sharper line:
